@@ -8,9 +8,10 @@
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
-const SOURCE = "entry.png";
+const repoDir = dirname(new URL(import.meta.url).pathname);
+const SOURCE = join(repoDir, "entry.png");
 const EXPECTED_WIDTH = 1024;
 const EXPECTED_HEIGHT = 1024;
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
